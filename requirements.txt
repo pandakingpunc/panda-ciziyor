@@ -1,0 +1,4 @@
+﻿# PyTorch'u CUDA ile kurmak için README'deki komutu kullan
+torch>=2.5
+torchvision>=0.20
+numpy

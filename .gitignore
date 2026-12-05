@@ -1,0 +1,9 @@
+﻿.venv/
+data/
+runs/
+cizimler/
+__pycache__/
+*.pt
+*.tmp
+web/weights/parity.json
+!model/*.pt

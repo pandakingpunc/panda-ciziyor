@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Panda Çiziyor - dünyanın en kötü görsel üretim modeli</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='11' cy='12' r='7' fill='%231b1d21'/%3E%3Ccircle cx='37' cy='12' r='7' fill='%231b1d21'/%3E%3Cellipse cx='24' cy='27' rx='19' ry='17' fill='%23f4f5f7'/%3E%3Cellipse cx='16.5' cy='25.5' rx='4.8' ry='6.4' transform='rotate(-28 16.5 25.5)' fill='%231b1d21'/%3E%3Cellipse cx='31.5' cy='25.5' rx='4.8' ry='6.4' transform='rotate(28 31.5 25.5)' fill='%231b1d21'/%3E%3Ccircle cx='17.3' cy='24.8' r='1.7' fill='%23fff'/%3E%3Ccircle cx='30.7' cy='24.8' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='33' rx='3' ry='2.1' fill='%231b1d21'/%3E%3C/svg%3E">
+<!--PANDA:STYLE-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="pandaFill" cx="40%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1f3f5"/><stop offset="1" stop-color="#c9ced6"/>
+    </radialGradient>
+  </defs>
+  <symbol id="panda" viewBox="0 0 48 48">
+    <circle cx="11" cy="12.5" r="7" fill="#1b1d21" stroke="#fff" stroke-opacity=".35"/>
+    <circle cx="37" cy="12.5" r="7" fill="#1b1d21" stroke="#fff" stroke-opacity=".35"/>
+    <ellipse cx="24" cy="27" rx="19" ry="17" fill="url(#pandaFill)"/>
+    <ellipse cx="16.5" cy="25.5" rx="4.8" ry="6.4" transform="rotate(-28 16.5 25.5)" fill="#1b1d21"/>
+    <ellipse cx="31.5" cy="25.5" rx="4.8" ry="6.4" transform="rotate(28 31.5 25.5)" fill="#1b1d21"/>
+    <circle cx="17.3" cy="24.8" r="1.7" fill="#fff"/><circle cx="30.7" cy="24.8" r="1.7" fill="#fff"/>
+    <ellipse cx="24" cy="33" rx="3" ry="2.1" fill="#1b1d21"/>
+    <path d="M21 36.3q3 2.2 6 0" fill="none" stroke="#1b1d21" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M37 44 L46 33" stroke="#c98a3c" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M45 34.2 l2.6-3.4 q1.4-1.6 0.2-2.4 q-1.4-.6-2.4 1 l-1.8 3.4z" fill="#ff8a7a"/>
+  </symbol>
+</svg>
+
+<div id="app">
+  <header>
+    <svg class="logo" aria-hidden="true"><use href="#panda"/></svg>
+    <div class="baslik">
+      <h1>Panda Çiziyor</h1>
+      <p>dünyanın en kötü görsel üretim modeli · tamamen bu sekmede, internetsiz</p>
+    </div>
+    <div class="rozetler">
+      <span id="rParam" class="rozet"></span>
+      <span id="rAdim" class="rozet"></span>
+    </div>
+  </header>
+
+  <section class="panel" id="secim">
+    <h2>Panda'ya ne çizdirelim?</h2>
+    <div id="siniflar" role="radiogroup" aria-label="Sınıf"></div>
+    <div class="ayarlar">
+      <label>Kaç tane
+        <select id="adet"><option value="1">1</option><option value="4" selected>4</option><option value="9">9</option><option value="16">16</option></select>
+      </label>
+      <label>Düşünme adımı
+        <select id="adim"><option value="10">10 (aceleci)</option><option value="25" selected>25</option><option value="50">50 (titiz)</option></select>
+      </label>
+      <label class="kaydir">İnat <b id="wDeger">3.0</b>
+        <input id="w" type="range" min="0" max="8" step="0.5" value="3" aria-label="Sınıfa ne kadar inatla bağlı kalsın">
+        <small>0: ne çizdiğini umursamaz · 8: zorla</small>
+      </label>
+    </div>
+    <button id="ciz" class="buyuk" disabled>Panda yükleniyor…</button>
+  </section>
+
+  <section class="panel" id="tuval">
+    <div class="tuvalUst">
+      <h2 id="tuvalBaslik">Tuval boş</h2>
+      <div id="ilerleme" aria-hidden="true"><div></div></div>
+    </div>
+    <p id="yorum" class="yorum">Bir sınıf seç, Panda fırçayı kapsın.</p>
+    <div id="grid"></div>
+    <p class="ipucu">Her kare 32×32 piksel. Panda her adımda “şu an ne gördüğünü” çiziyor: önce renkli bir leke, sonra… biraz daha belirgin bir leke.</p>
+  </section>
+
+  <section class="panel kucuk" id="hakkinda">
+    <h2>Bu ne?</h2>
+    <p>Panda'nın kardeşi. <b>Sıfırdan eğitilmiş</b> minik bir difüzyon modeli (DDPM, sınıf koşullu U-Net).
+    CIFAR-10'daki 50.000 küçük fotoğraftan çizmeyi “öğrendi”. Saf gürültüyle başlıyor, adım adım temizleyip resim çıkarıyor.
+    Stable Diffusion'ın atası gibi düşün, sadece yaklaşık bin kat küçük.</p>
+    <p>Hazır kütüphane yok: ağ, bu sayfanın içinde yazılmış düz JavaScript ile işlemcinde çalışıyor. Ağırlıklar da sayfanın içinde. İnternet gerekmez.</p>
+    <p id="teknik" class="teknik"></p>
+  </section>
+
+  <footer>Apache-2.0 · <a href="https://github.com/pandakingpunc/panda-ciziyor" target="_blank" rel="noopener">GitHub</a> · Panda'nın abisi: <a href="https://github.com/pandakingpunc/panda-doguyor" target="_blank" rel="noopener">Panda doğuyor</a></footer>
+</div>
+
+<!--PANDA:SCRIPTS-->
+</body>
+</html>
